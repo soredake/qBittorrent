@@ -184,7 +184,7 @@ void DesktopIntegration::setNotificationTimeout(const int value)
 }
 #endif
 
-void DesktopIntegration::showNotification(const QString &title, const QString &msg) const
+void DesktopIntegration::showNotification(const QString &title, const QString &msg)
 {
     if (!isNotificationsEnabled())
         return;
@@ -195,8 +195,13 @@ void DesktopIntegration::showNotification(const QString &title, const QString &m
 #ifdef QBT_USES_DBUS
     m_notifier->showMessage(title, msg, notificationTimeout());
 #else
+    // The system tray icon is only one of the ways to deliver a notification.
+    // Fall back to a desktop-independent popup so that notifications don't
+    // require the notification area icon to be enabled.
     if (m_systrayIcon && QSystemTrayIcon::supportsMessages())
         m_systrayIcon->showMessage(title, msg, QSystemTrayIcon::Information, notificationTimeout());
+    else
+        showNotificationPopup(title, msg);
 #endif
 #endif
 }
@@ -249,6 +254,17 @@ void DesktopIntegration::createTrayIcon()
 
     m_systrayIcon->show();
     emit stateChanged();
+}
+
+void DesktopIntegration::showNotificationPopup(const QString &title, const QString &msg)
+{
+    if (m_notificationPopup)
+        m_notificationPopup->close();
+
+    auto *popup = new NotificationPopup(title, msg, notificationTimeout());
+    m_notificationPopup = popup;
+    connect(popup, &NotificationPopup::clicked, this, &DesktopIntegration::notificationClicked);
+    popup->show();
 }
 
 QIcon DesktopIntegration::getSystrayIcon() const

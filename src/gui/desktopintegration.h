@@ -30,8 +30,10 @@
 #pragma once
 
 #include <QObject>
+#include <QPointer>
 
 #include "base/settingvalue.h"
+#include "notifications/notificationpopup.h"
 
 class QMenu;
 #ifndef Q_OS_MACOS
@@ -65,7 +67,7 @@ public:
     void setNotificationTimeout(int value);
 #endif
 
-    void showNotification(const QString &title, const QString &msg) const;
+    void showNotification(const QString &title, const QString &msg);
 
 signals:
     void activationRequested();
@@ -77,6 +79,9 @@ private:
 #ifndef Q_OS_MACOS
     void createTrayIcon();
     QIcon getSystrayIcon() const;
+    void showNotificationPopup(const QString &title, const QString &msg);
+
+    QPointer<NotificationPopup> m_notificationPopup;
 #endif // Q_OS_MACOS
 
     CachedSettingValue<bool> m_storeNotificationEnabled;
