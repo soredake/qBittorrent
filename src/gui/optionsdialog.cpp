@@ -73,6 +73,7 @@
 #include "base/utils/sslkey.h"
 #include "advancedsettings.h"
 #include "banlistoptionsdialog.h"
+#include "desktopintegration.h"
 #include "interfaces/iguiapplication.h"
 #include "ipsubnetwhitelistoptionsdialog.h"
 #include "rss/automatedrssdownloader.h"
@@ -330,6 +331,8 @@ void OptionsDialog::loadBehaviorTabOptions()
     m_ui->checkProgramExitConfirm->setChecked(pref->confirmOnExit());
     m_ui->checkProgramAutoExitConfirm->setChecked(!pref->dontConfirmAutoExit());
 
+    m_ui->checkShowNotifications->setChecked(app()->desktopIntegration()->isNotificationsEnabled());
+
 #ifdef Q_OS_MACOS
     m_ui->checkShowSystray->setVisible(false);
 #else
@@ -435,6 +438,7 @@ void OptionsDialog::loadBehaviorTabOptions()
     connect(m_ui->checkShowSplash, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
     connect(m_ui->checkProgramExitConfirm, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
     connect(m_ui->checkProgramAutoExitConfirm, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
+    connect(m_ui->checkShowNotifications, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
     connect(m_ui->checkShowSystray, &QGroupBox::toggled, this, &ThisType::enableApplyButton);
     connect(m_ui->checkMinimizeToSysTray, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
     connect(m_ui->checkCloseToSystray, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
@@ -522,6 +526,8 @@ void OptionsDialog::saveBehaviorTabOptions() const
 #ifdef Q_OS_WIN
     pref->setWinStartup(WinStartup());
 #endif
+
+    app()->desktopIntegration()->setNotificationsEnabled(m_ui->checkShowNotifications->isChecked());
 
 #ifndef Q_OS_MACOS
     pref->setSystemTrayEnabled(m_ui->checkShowSystray->isChecked());

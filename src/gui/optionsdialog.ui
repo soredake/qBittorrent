@@ -689,6 +689,19 @@
                 </widget>
                </item>
                <item>
+                <widget class="QCheckBox" name="checkShowNotifications">
+                 <property name="toolTip">
+                  <string>Notifications do not require the notification area icon to be enabled</string>
+                 </property>
+                 <property name="text">
+                  <string>Display notifications</string>
+                 </property>
+                 <property name="checked">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
                 <widget class="QGroupBox" name="groupFileAssociation">
                  <property name="title">
                   <string>File association</string>

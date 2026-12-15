@@ -60,12 +60,14 @@ NotificationPopup::NotificationPopup(const QString &title, const QString &messag
     layout->setSpacing(4);
 
     auto *titleLabel = new QLabel(title, this);
+    titleLabel->setTextFormat(Qt::PlainText);
     QFont titleFont = titleLabel->font();
     titleFont.setBold(true);
     titleLabel->setFont(titleFont);
     layout->addWidget(titleLabel);
 
     auto *messageLabel = new QLabel(message, this);
+    messageLabel->setTextFormat(Qt::PlainText);
     messageLabel->setWordWrap(true);
     layout->addWidget(messageLabel);
 

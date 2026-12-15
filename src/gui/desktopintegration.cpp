@@ -195,9 +195,9 @@ void DesktopIntegration::showNotification(const QString &title, const QString &m
 #ifdef QBT_USES_DBUS
     m_notifier->showMessage(title, msg, notificationTimeout());
 #else
-    // The system tray icon is only one of the ways to deliver a notification.
-    // Fall back to a desktop-independent popup so that notifications don't
-    // require the notification area icon to be enabled.
+    // The "Display notifications" option is independent of the notification
+    // area icon: when there is no icon to carry the message (or it cannot show
+    // one), the notification is delivered by an in-app popup instead.
     if (m_systrayIcon && QSystemTrayIcon::supportsMessages())
         m_systrayIcon->showMessage(title, msg, QSystemTrayIcon::Information, notificationTimeout());
     else

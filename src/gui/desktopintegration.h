@@ -33,7 +33,9 @@
 #include <QPointer>
 
 #include "base/settingvalue.h"
+#ifndef Q_OS_MACOS
 #include "notifications/notificationpopup.h"
+#endif
 
 class QMenu;
 #ifndef Q_OS_MACOS
